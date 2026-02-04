@@ -1,0 +1,215 @@
+{
+    "account_details": {
+        "account_no": "TEST123456",
+        "open_date": "01/01/2020",
+        "account_type": "Savings Account",
+        "nominee_name": "John Doe",
+        "mode_of_operation": "OPERATING SINGLY",
+        "total_balance": "10.00",
+        "mab_required": "10000",
+        "available_balance": "10.00",
+        "mab_maintained": "Yes",
+        "primary_gstin": "NA",
+        "account_holder_names": "Test User"
+    },
+    "customer_details": {
+        "name": "Test User",
+        "cif_number": "CIF123456",
+        "mobile": "98xxxxxx65",
+        "email": "test@example.com",
+        "kyc_compiled": "Y",
+        "kyc_expiry_date": "31/12/2030",
+        "ckyc_id": "xxxx1234",
+        "primary_id_type": "AADHAAR",
+        "date_of_birth": "15/xx/1990",
+        "statement_date": "21/12/25 to 16/01/26",
+        "address": "Test Address, Test City, 411001"
+    },
+    "branch_details": {
+        "branch_no": "1234",
+        "branch_name": "Test Branch",
+        "phone_no": "1800-233-4526",
+        "ifsc": "TEST0001234",
+        "email": "testbranch@mahabank.co.in",
+        "gstin": "27AABCU9603R1ZX",
+        "address": "Branch Address, Pune, 411005"
+    },
+    "transactions": [
+        {
+            "sr_no": "1",
+            "date": "16/01/26",
+            "particulars": "IMPS/102126165326/RameshKumar/Rent",
+            "reference_no": "102126165326",
+            "debit": "30.00",
+            "credit": "",
+            "balance": "10.00",
+            "channel": "IMPS"
+        },
+        {
+            "sr_no": "2",
+            "date": "16/01/26",
+            "particulars": "IMPS/793944973500/RameshKumar/Rent",
+            "reference_no": "793944973500",
+            "debit": "300.00",
+            "credit": "",
+            "balance": "40.00",
+            "channel": "IMPS"
+        },
+        {
+            "sr_no": "3",
+            "date": "16/01/26",
+            "particulars": "IMPS/527266745282/MeeraPatel/Gift",
+            "reference_no": "527266745282",
+            "debit": "50.00",
+            "credit": "",
+            "balance": "340.00",
+            "channel": "IMPS"
+        },
+        {
+            "sr_no": "4",
+            "date": "14/01/26",
+            "particulars": "IMPS/628507273193/RameshKumar/Rent",
+            "reference_no": "628507273193",
+            "debit": "10.00",
+            "credit": "",
+            "balance": "390.00",
+            "channel": "IMPS"
+        },
+        {
+            "sr_no": "5",
+            "date": "09/01/26",
+            "particulars": "IMPS/957526746271/RameshKumar/Rent",
+            "reference_no": "957526746271",
+            "debit": "100.00",
+            "credit": "",
+            "balance": "400.00",
+            "channel": "IMPS"
+        },
+        {
+            "sr_no": "6",
+            "date": "06/01/26",
+            "particulars": "IMPS/891853322318/RameshKumar/Gift",
+            "reference_no": "891853322318",
+            "debit": "",
+            "credit": "9500.00",
+            "balance": "500.00",
+            "channel": "IMPS"
+        },
+        {
+            "sr_no": "7",
+            "date": "06/01/26",
+            "particulars": "IMPS/470782435304/RameshKumar/Friend",
+            "reference_no": "470782435304",
+            "debit": "5000.00",
+            "credit": "",
+            "balance": "10000.00",
+            "channel": "IMPS"
+        },
+        {
+            "sr_no": "8",
+            "date": "05/01/26",
+            "particulars": "IMPS/847856946709/RameshKumar/Groceries",
+            "reference_no": "847856946709",
+            "debit": "5000.00",
+            "credit": "",
+            "balance": "15000.00",
+            "channel": "IMPS"
+        },
+        {
+            "sr_no": "9",
+            "date": "05/01/26",
+            "particulars": "IMPS/841275095946/VikramSharma/Investment",
+            "reference_no": "841275095946",
+            "debit": "",
+            "credit": "2190.00",
+            "balance": "20000.00",
+            "channel": "IMPS"
+        },
+        {
+            "sr_no": "10",
+            "date": "05/01/26",
+            "particulars": "NEFT/348047211693/MeeraPatel/MedicalExpenses",
+            "reference_no": "348047211693",
+            "debit": "7000.00",
+            "credit": "",
+            "balance": "22190.00",
+            "channel": "NEFT"
+        },
+        {
+            "sr_no": "11",
+            "date": "03/01/26",
+            "particulars": "OtherBankTransfer(IMPS)",
+            "reference_no": "372506274086",
+            "debit": "5000.00",
+            "credit": "",
+            "balance": "29190.00",
+            "channel": "IMPS"
+        },
+        {
+            "sr_no": "12",
+            "date": "31/12/25",
+            "particulars": "UPI56182389575",
+            "reference_no": "",
+            "debit": "2000.00",
+            "credit": "",
+            "balance": "34190.00",
+            "channel": "DEBIT"
+        },
+        {
+            "sr_no": "13",
+            "date": "31/12/25",
+            "particulars": "asdasda",
+            "reference_no": "",
+            "debit": "1800000.00",
+            "credit": "",
+            "balance": "36190.00",
+            "channel": "DEBIT"
+        },
+        {
+            "sr_no": "14",
+            "date": "31/12/25",
+            "particulars": "IMPS766065117628",
+            "reference_no": "",
+            "debit": "1000.00",
+            "credit": "",
+            "balance": "1836190.00",
+            "channel": "DEBIT"
+        },
+        {
+            "sr_no": "15",
+            "date": "21/12/25",
+            "particulars": "OtherBankTransfer(IMPS)",
+            "reference_no": "IMPS766333279814",
+            "debit": "5000.00",
+            "credit": "",
+            "balance": "1837190.00",
+            "channel": "IMPS"
+        }
+    ],
+    "summary": {
+        "total_transaction_count": "15",
+        "opening_balance": "1842190.00",
+        "total_debit_count": "13",
+        "total_debit_amount": "1835490.00",
+        "total_credit_count": "2",
+        "total_credit_amount": "11690.00",
+        "closing_balance": "10.00"
+    },
+    "bank_info": {
+        "ho_address": "Lokmangal, 1501, Shivajinagar, Pune - 411005",
+        "tagline": "One Family One Bank"
+    },
+    "contact_info": {
+        "toll_free_number": "1800-233-4526 / 1800-102-2636",
+        "website": "www.bankofmaharashtra.in"
+    },
+    "social_media": {
+        "twitter": "https://twitter.com/mahabank",
+        "whatsapp": "https://wa.me/+917066066040",
+        "linkedin": "https://www.linkedin.com/company/mahabank",
+        "pinterest": "https://in.pinterest.com/mahabank/",
+        "facebook": "https://www.facebook.com/mahabank",
+        "youtube": "https://www.youtube.com/channel/UCenMPXDN3n2HZqDBb4s4",
+        "instagram": "https://www.instagram.com/mahabank/"
+    }
+}

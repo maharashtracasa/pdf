@@ -1,0 +1,261 @@
+\documentclass[8pt,a4paper]{article}
+
+\usepackage[margin=0.8cm, top=0.8cm, bottom=0.8cm]{geometry}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage[table]{xcolor}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{fontspec}
+
+% Main font
+\setmainfont{TeX Gyre Termes}
+
+% Strict Colors
+\definecolor{brandBlue}{HTML}{B2D8EB} % Lighter blue for headers
+\definecolor{violet}{HTML}{5A79CD} % Correct User Violet
+\definecolor{redColor}{HTML}{FF0000}
+\definecolor{footerText}{HTML}{090A8E}
+\definecolor{footerLast}{HTML}{090A8E}
+\definecolor{headerBlue}{HTML}{25268D}
+
+% Compact Table Settings
+\setlength{\tabcolsep}{0.2pt} % Ultra tight columns
+\renewcommand{\arraystretch}{1} % Standard row height
+\setlength{\parindent}{0pt}
+\setlength{\arrayrulewidth}{0.7pt} % Thinner borders
+
+% Helper for bold labels in data tables
+\newcommand{\labelcell}[1]{\textbf{#1}}
+
+\begin{document}
+\fontsize{6pt}{7pt}\selectfont
+
+% =========================================================
+% HEADER
+% =========================================================
+\begin{center}
+  \includegraphics[width=0.30\textwidth]{logo.png} % Main logo
+\end{center}
+\vspace{-0.5em}
+
+% =========================================================
+% 1. ACCOUNT DETAILS
+% =========================================================
+% =========================================================
+% 1. ACCOUNT DETAILS
+% =========================================================
+% Row 1: Header + 3 Pairs (Acct No, Open Date, Nomination Flag)
+% =========================================================
+% 1. ACCOUNT DETAILS
+% =========================================================
+% =========================================================
+% 1. ACCOUNT DETAILS
+% =========================================================
+\begin{tabularx}{\textwidth}{|p{3.8cm}|X|p{3.2cm}|p{3.2cm}|p{2.4cm}|p{1.2cm}|}
+  \hline
+  \rowcolor{brandBlue}
+  \multicolumn{6}{|c|}{\textbf{Account Details}} \\ \hline
+  % Row 1: 6 Columns
+  \labelcell{Account No} & \VAR{ account_details.account_no } & 
+  \labelcell{Account Open Date} & \VAR{ account_details.open_date } & 
+  \labelcell{Nomination Flag} & \BLOCK{ if account_details.nominee_name }Y\BLOCK{ else }N\BLOCK{ endif } \\ \hline
+  
+  % Row 2: 4 Columns (Col 1 | Span 2-3 | Col 4 | Span 5-6)
+  \labelcell{Account Type} & \multicolumn{2}{>{\hsize=\dimexpr \hsize + 3.2cm + 2\tabcolsep + 1\arrayrulewidth\relax}X|}{\VAR{ account_details.account_type }} & 
+  \labelcell{Nominee Name} & \multicolumn{2}{p{\dimexpr 2.4cm + 1.2cm + 2\tabcolsep + 1\arrayrulewidth\relax}|}{\VAR{ account_details.nominee_name }} \\ \hline
+  
+  % Row 3: 6 Columns
+  \labelcell{Mode of Operation} & \VAR{ account_details.mode_of_operation } & 
+  \labelcell{Total Balance} & \VAR{ account_details.total_balance } & 
+  \labelcell{Available Balance} & \VAR{ account_details.available_balance } \\ \hline
+  
+  % Row 4: 4 Columns (Span 1+2 | Col 3 | Span 4+5 | Col 6)
+  % MAB Required spans Col 1+2 (Aligns with Operating Singly separator).
+  % 0 is in Col 3 Only.
+  % MAB Maintained spans Col 4+5 (Starts exactly at Col 4, aligning with Nominee Name).
+  % Value is in Col 6.
+  \multicolumn{2}{|>{\hsize=\dimexpr \hsize + 3.8cm + 2\tabcolsep + 1\arrayrulewidth\relax}X|}{\labelcell{MAB Required}} & 
+  \multicolumn{1}{>{\raggedleft\arraybackslash}p{3.2cm}|}{0} & 
+  \multicolumn{2}{p{\dimexpr 3.2cm + 2.4cm + 2\tabcolsep + 1\arrayrulewidth\relax}|}{\labelcell{MAB Maintained}} & 
+  \VAR{ account_details.mab_maintained } \\ \hline
+
+  % Row 5: 5 Columns (Col 1 | Span 2-4 | Col 5 | Col 6)
+  % Holder Name spans Col 2 (X) + Col 3 (3.2) + Col 4 (3.2).
+  \labelcell{Account Holder Names} & \multicolumn{3}{>{\hsize=\dimexpr \hsize + 3.2cm + 3.2cm + 4\tabcolsep + 2\arrayrulewidth\relax}X|}{\VAR{ account_details.account_holder_names }} & 
+  \labelcell{Primary GSTIN} & \VAR{ account_details.primary_gstin } \\ \hline
+\end{tabularx}
+
+\vspace{1.5em}
+
+% =========================================================
+% 2. CUSTOMER DETAILS
+% =========================================================
+\begin{tabularx}{\textwidth}{|p{2.5cm}|X|p{2.5cm}|X|p{2.5cm}|X|}
+  \hline
+  \rowcolor{brandBlue}
+  \multicolumn{6}{|c|}{\textbf{Customer Details}} \\ \hline
+  \labelcell{Name} & \multicolumn{3}{>{\hsize=\dimexpr 2\hsize + 2.5cm + 4\tabcolsep + 2\arrayrulewidth\relax}X|}{\VAR{ customer_details.name }} & 
+  \labelcell{CIF Number} & \VAR{ customer_details.cif_number } \\ \hline
+  
+  \labelcell{Mobile} & \VAR{ customer_details.mobile } & 
+  \labelcell{Email} & \multicolumn{3}{>{\hsize=\dimexpr 2\hsize + 2.5cm + 4\tabcolsep + 2\arrayrulewidth\relax}X|}{\VAR{ customer_details.email }} \\ \hline
+  
+  \labelcell{KYC Complied} & \VAR{ customer_details.kyc_compiled } & 
+  \labelcell{KYC Expiry Date} & \VAR{ customer_details.kyc_expiry_date } & 
+  \labelcell{CKYC ID} & \VAR{ customer_details.ckyc_id } \\ \hline
+  
+  \labelcell{Primary ID Type} & \VAR{ customer_details.primary_id_type } & 
+  \labelcell{Date Of Birth} & \VAR{ customer_details.date_of_birth } & 
+  \labelcell{Statement Date} & \VAR{ customer_details.generation_time } \\ \hline
+  
+  \labelcell{Address} & \multicolumn{5}{>{\hsize=\dimexpr 3\hsize + 5.0cm + 8\tabcolsep + 4\arrayrulewidth\relax}X|}{\VAR{ customer_details.address }} \\ \hline
+\end{tabularx}
+
+\vspace{1.5em}
+
+% =========================================================
+% 3. BRANCH DETAILS
+% =========================================================
+\begin{tabularx}{\textwidth}{|p{1.8cm}|X|p{2.2cm}|X|p{1.5cm}|X|}
+  \hline
+  \rowcolor{brandBlue}
+  \multicolumn{6}{|c|}{\textbf{Home Branch Details}} \\ \hline
+  \labelcell{Branch No} & \VAR{ branch_details.branch_no } & 
+  \labelcell{Branch Name} & \VAR{ branch_details.branch_name } &
+  \labelcell{IFSC} & \VAR{ branch_details.ifsc } \\ \hline
+  
+  \labelcell{Phone No} & \VAR{ branch_details.phone_no } & 
+  \labelcell{Email Id} & \VAR{ branch_details.email } & 
+  \labelcell{GSTIN} & \VAR{ branch_details.gstin } \\ \hline
+  
+  \labelcell{Address} & \multicolumn{5}{>{\hsize=\dimexpr 3\hsize + 3.7cm + 8\tabcolsep + 4\arrayrulewidth\relax}X|}{\VAR{ branch_details.address }} \\ \hline
+\end{tabularx}
+
+\vspace{2\baselineskip}
+
+% =========================================================
+% 4. TRANSACTIONS
+% =========================================================
+\textcolor{headerBlue}{A. Statement for Account No \VAR{ account_details.account_no } from \VAR{ customer_details.statement_date }}
+\vspace{0.65em}
+
+% Optimized Columns: Sr(Tiny) Date(Small) Particulars(Big) Ref(Med) Debit/Credit/Bal(Fixed) Channel(Small)
+% Optimized Transaction Table
+\begingroup
+% Redefine X column to be vertically centered
+% Redefine X column to be vertically centered
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\begin{tabularx}{\textwidth}{
+  |>{\raggedleft\arraybackslash}m{1.2cm} % Sr No (Right Aligned)
+  |>{\centering\arraybackslash}m{2.2cm} % Date (Centered)
+  |>{\raggedright\arraybackslash}X      % Particulars (Left, Wraps)
+  |>{\raggedright\arraybackslash}m{3.6cm}% Ref No (Left, Wraps)
+  |>{\raggedleft\arraybackslash}m{2.1cm} % Debit (Right Aligned)
+  |>{\raggedleft\arraybackslash}m{2.1cm} % Credit (Right Aligned)
+  |>{\raggedleft\arraybackslash}m{2.6cm}% Balance (Right)
+  |>{\centering\arraybackslash}m{1.8cm}|% Channel (Centered)
+}
+  \hline
+  \rowcolor{brandBlue}
+  \multicolumn{1}{|>{\centering\arraybackslash}m{1.2cm}|}{\textbf{Sr No}} & 
+  \multicolumn{1}{>{\centering\arraybackslash}m{2.2cm}|}{\textbf{Date}} & 
+  \multicolumn{1}{>{\centering\arraybackslash}X|}{\textbf{Particulars}} & 
+  \multicolumn{1}{>{\centering\arraybackslash}m{3.6cm}|}{\textbf{Cheque/Reference No}} & 
+  \multicolumn{1}{>{\centering\arraybackslash}m{2.1cm}|}{\textbf{Debit}} & 
+  \multicolumn{1}{>{\centering\arraybackslash}m{2.1cm}|}{\textbf{Credit}} & 
+  \multicolumn{1}{>{\centering\arraybackslash}m{2.6cm}|}{\textbf{Balance}} & 
+  \multicolumn{1}{>{\centering\arraybackslash}m{1.8cm}|}{\textbf{Channel}} \\ \hline
+
+\BLOCK{ for transaction in transactions }
+  \VAR{ transaction.sr_no } & \VAR{ transaction.date } & \VAR{ transaction.particulars } & \VAR{ transaction.reference_no } & 
+  \BLOCK{ if transaction.debit }\textcolor{redColor}{\VAR{ transaction.debit }}\BLOCK{ else }{\centering - \par}\BLOCK{ endif } & 
+  \BLOCK{ if transaction.credit }\VAR{ transaction.credit }\BLOCK{ else }{\centering - \par}\BLOCK{ endif } & 
+  \VAR{ transaction.balance } & \VAR{ transaction.channel } \\ \hline
+\BLOCK{ endfor }
+\end{tabularx}
+\endgroup
+
+\vspace{0.65em}
+
+% =========================================================
+% 5. SUMMARY
+% =========================================================
+\textcolor{headerBlue}{B. Summary for Account No \VAR{ account_details.account_no } from \VAR{ customer_details.statement_date }}
+\vspace{0.65em}
+
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.5cm}|}
+  \hline
+  \labelcell{Total Transaction Count} & \VAR{ summary.total_transaction_count } & \labelcell{Opening Balance} & \VAR{ summary.opening_balance } \\ \hline
+  \labelcell{Total Debit Count} & \VAR{ summary.total_debit_count } & \labelcell{Total Debit Amount} & \VAR{ summary.total_debit_amount } \\ \hline
+  \labelcell{Total Credit Count} & \VAR{ summary.total_credit_count } & \labelcell{Total Credit Amount} & \VAR{ summary.total_credit_amount } \\ \hline
+  \multicolumn{2}{|c|}{} & \labelcell{Closing Balance} & \VAR{ summary.closing_balance } \\ \hline
+\end{tabularx}
+
+\vspace{0.4em}
+
+% =========================================================
+% 6. FOOTER / END / NOTES / CONTACTS
+% =========================================================
+\textcolor{headerBlue}{* END OF STATEMENT}
+
+% Remove gap between header and list aggressively
+\vspace{-1.5em}
+\fontsize{4pt}{5pt}\selectfont
+\begin{itemize}
+  % Aggressive gap removal
+  \setlength\itemsep{-0.2em}
+  \setlength\parsep{0pt}
+  \setlength\topsep{0pt}
+  \setlength\partopsep{0pt}
+  \setlength\parskip{0pt}
+  \color{footerText}
+  \item All the amounts in the Statement are in INR.
+  \item This is a System Generated Statement. No Signature is Required.
+  \item The Customer is advised to keep their KYC updated periodically with Officially Valid Documents (OVDs) as part of regulatory requirements. Please update your Aadhaar, if it is more than 10 year old.
+  \item \textbf{\textcolor{footerLast}{Please update your PAN number in your Account, if not done so far.}}
+\end{itemize}
+
+\vspace{0.5em}
+
+% Bank of Maharashtra Footer Header
+\begin{center}
+  \includegraphics[width=0.30\textwidth]{logo.png}
+\end{center}
+
+% Bank Info & Contact - Merged into one compact block if possible, or very close
+% Contact Info Table - Single Row, 3 Columns, Blue Text, 4pt, Half Width
+\fontsize{4pt}{4.8pt}\selectfont
+\begin{center}
+\begin{tabularx}{0.7\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+  \hline
+  \textcolor{footerText}{All India Toll Free Number} & 
+  \textcolor{footerText}{1800-233-4526 / 1800-102-2636} & 
+  \textcolor{footerText}{Website : www.bankofmaharashtra.in} \\ \hline
+\end{tabularx}
+\end{center}
+
+\vspace{-1em}
+
+% Social Media - 4pt, 4 Columns (Icon-Link-Icon-Link), Left Aligned, Compact
+\begin{center}
+\fontsize{4pt}{4.8pt}\selectfont
+\renewcommand{\arraystretch}{1.1} % Tighter rows
+\begin{tabular}{l @{\hspace{3pt}} l @{\hspace{20pt}} l @{\hspace{3pt}} l}
+  \includegraphics[height=4.5pt]{img/twitter.png} & https://twitter.com/mahabank & 
+  \includegraphics[height=4.5pt]{img/facebook.png} & https://www.facebook.com/mahabank \\
+  
+  \includegraphics[height=4.5pt]{img/whatsapp.png} & https://wa.me/+917066066040 & 
+  \includegraphics[height=4.5pt]{img/youtube.png} & https://www.youtube.com/channel/UCenMPXDN3n2HZqDBb4s4 \\
+  
+  \includegraphics[height=4.5pt]{img/linkedin.png} & https://www.linkedin.com/company/mahabank &
+  \includegraphics[height=4.5pt]{img/instagram.png} & https://www.instagram.com/mahabank/ \\
+  
+  \includegraphics[height=4.5pt]{img/pinterest.png} & https://in.pinterest.com/mahabank/ & 
+  & \\ % Empty cells for last slot
+\end{tabular}
+\end{center}
+
+\end{document}

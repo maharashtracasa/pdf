@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.pyd
+
+# LaTeX / build artifacts
+*.aux
+*.log
+*.out
+*.pdf
+
+# Local env
+.env
+.venv/
+venv/
+.DS_Store

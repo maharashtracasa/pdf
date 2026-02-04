@@ -1,0 +1,135 @@
+{
+  "account_details": {
+    "account_no": "60543803436",
+    "open_date": "15/03/2020",
+    "account_type": "Savings Account",
+    "nominee_name": "Mrs. Anjali Sharma",
+    "mode_of_operation": "OPERATING SINGLY",
+    "total_balance": "1837190.00",
+    "mab_required": "1000.00",
+    "available_balance": "1837190.00",
+    "mab_maintained": "Y",
+    "primary_gstin": "NA",
+    "account_holder_names": "Mrs ANJALI SHARMA"
+  },
+  "customer_details": {
+    "name": "Mrs ANJALI SHARMA",
+    "cif_number": "9876543210",
+    "mobile": "+91 98xxxxxx20",
+    "email": "anjali.sharma@email.com",
+    "kyc_compiled": "Y",
+    "kyc_expiry_date": "31/12/2030",
+    "ckyc_id": "9876-5432-1098",
+    "primary_id_type": "AADHAAR",
+    "date_of_birth": "20/xx/1985",
+    "statement_date": "01/12/25 to 05/01/26",
+    "address": "456, FC Road, Pune, Maharashtra - 411004"
+  },
+  "branch_details": {
+    "branch_no": "1234",
+    "branch_name": "Pune City Branch",
+    "phone_no": "1800-233-4526",
+    "ifsc": "MAHB0001234",
+    "email": "punecitybranch@mahabank.co.in",
+    "gstin": "27AABCU9603R1ZX",
+    "address": "456, FC Road, Pune, Maharashtra - 411004"
+  },
+  "transactions": [
+    {
+      "sr_no": "1",
+      "date": "05/01/26",
+      "particulars": "IMPS/847856946709/RameshKumar/Groceries",
+      "reference_no": "847856946709",
+      "debit": "5000.00",
+      "credit": "",
+      "balance": "15000.00",
+      "channel": "IMPS"
+    },
+    {
+      "sr_no": "2",
+      "date": "05/01/26",
+      "particulars": "IMPS/841275095946/Varun Sharma/Investment",
+      "reference_no": "841275095946",
+      "debit": "2190.00",
+      "credit": "",
+      "balance": "20000.00",
+      "channel": "IMPS"
+    },
+    {
+      "sr_no": "3",
+      "date": "05/01/26",
+      "particulars": "NEFT/348047211693/Meera Patel/Medical Expenses",
+      "reference_no": "348047211693",
+      "debit": "7000.00",
+      "credit": "",
+      "balance": "22190.00",
+      "channel": "NEFT"
+    },
+    {
+      "sr_no": "4",
+      "date": "03/01/26",
+      "particulars": "Other Bank Transfer (IMPS)",
+      "reference_no": "372506274086",
+      "debit": "5000.00",
+      "credit": "",
+      "balance": "29190.00",
+      "channel": "IMPS"
+    },
+    {
+      "sr_no": "5",
+      "date": "31/12/25",
+      "particulars": "UPI/56182389575/Grocery Store/Shopping",
+      "reference_no": "56182389575",
+      "debit": "2000.00",
+      "credit": "",
+      "balance": "34190.00",
+      "channel": "DEBIT"
+    },
+    {
+      "sr_no": "6",
+      "date": "31/12/25",
+      "particulars": "Salary Credit/December 2025",
+      "reference_no": "asdasda",
+      "debit": "1800000.00",
+      "credit": "",
+      "balance": "36190.00",
+      "channel": "DEBIT"
+    },
+    {
+      "sr_no": "7",
+      "date": "31/12/25",
+      "particulars": "IMPS/766065117628/Electricity Bill/Utility",
+      "reference_no": "IMPS766065117628",
+      "debit": "1000.00",
+      "credit": "",
+      "balance": "1836190.00",
+      "channel": "DEBIT"
+    }
+  ],
+  "summary": {
+    "total_transaction_count": "10",
+    "opening_balance": "1872490.00",
+    "total_debit_count": "8",
+    "total_debit_amount": "36390.00",
+    "total_credit_count": "2",
+    "total_credit_amount": "183900.00",
+    "closing_balance": "1837190.00"
+  },
+  "bank_info": {
+    "ho_address": "Lokmangal, 1501, Shivajinagar, Pune - 411005",
+    "tagline": "One Family One Bank"
+  },
+  "contact_info": {
+    "toll_free_number": "1800-233-4526 / 1800-102-2636",
+    "website": "www.bankofmaharashtra.in"
+  },
+  "social_media": {
+    "twitter": "https://twitter.com/mahabank",
+    "whatsapp": "https://wa.me/+917066066040",
+    "linkedin": "https://www.linkedin.com/company/mahabank",
+    "pinterest": "https://in.pinterest.com/mahabank/",
+    "facebook": "https://www.facebook.com/mahabank",
+    "youtube": "https://www.youtube.com/channel/UCenMPXDN3n2HZqDBb4s4",
+    "instagram": "https://www.instagram.com/mahabank/"
+  }
+}

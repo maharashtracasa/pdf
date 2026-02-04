@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: pdf-latex-service
+    runtime: docker
+    plan: starter
+    region: oregon
+    healthCheckPath: /health
+    maxShutdownDelaySeconds: 120
+    envVars:
+      - key: LATEX_MAIN_FONT
+        value: TeX Gyre Termes
+      - key: LATEX_TIMEOUT_SECONDS
+        value: "60"
